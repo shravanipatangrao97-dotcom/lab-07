@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public API Playground</title>
+    <meta name="description" content="A premium playground to explore public APIs including Dog CEO, Joke API, Random User, and JSONPlaceholder.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="main-title">Public API Playground</h1>
+            <p class="subtitle">Explore and interact with four amazing public APIs using a seamless, premium interface.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="cards-grid">
+            
+            <!-- Card 1: Dog Finder -->
+            <section class="card" id="dog-card">
+                <div class="card-header">
+                    <h2>🐶 Dog Finder</h2>
+                    <p>Discover a random dog breed</p>
+                </div>
+                <div class="card-content">
+                    <div class="image-container" id="dog-image-container">
+                        <img id="dog-img" src="" alt="A random dog" class="hidden">
+                        <div class="placeholder" id="dog-placeholder">
+                            <span class="icon">🐕</span>
+                        </div>
+                        <div class="loader hidden" id="dog-loader"></div>
+                    </div>
+                    <div class="info-group">
+                        <span class="label">Breed:</span>
+                        <span class="value" id="dog-breed">-</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-primary" id="btn-get-dog">
+                        <span>Get Dog</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button class="btn btn-secondary tooltip-container" id="btn-copy-dog">
+                        <span>Copy URL</span>
+                        <span class="tooltip">Copied!</span>
+                    </button>
+                </div>
+                <div class="error-msg hidden" id="dog-error"></div>
+            </section>
+
+            <!-- Card 2: Joke Generator -->
+            <section class="card" id="joke-card">
+                <div class="card-header">
+                    <h2>😂 Joke Generator</h2>
+                    <p>Get a random setup and punchline</p>
+                </div>
+                <div class="card-content joke-content">
+                    <div class="joke-display">
+                        <p class="setup" id="joke-setup">Ready for a laugh?</p>
+                        <p class="punchline hidden" id="joke-punchline"></p>
+                    </div>
+                    <div class="loader hidden" id="joke-loader"></div>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-primary" id="btn-get-joke">
+                        <span>Get Joke</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button class="btn btn-secondary hidden" id="btn-reveal-joke">
+                        <span>Reveal Punchline</span>
+                    </button>
+                </div>
+                <div class="error-msg hidden" id="joke-error"></div>
+            </section>
+
+            <!-- Card 3: Random User Profile -->
+            <section class="card" id="user-card">
+                <div class="card-header">
+                    <h2>👤 Random User</h2>
+                    <p>Generate a fictional user profile</p>
+                </div>
+                <div class="card-content user-content">
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <img id="user-avatar" src="" alt="User Avatar" class="hidden">
+                            <div class="placeholder" id="user-placeholder">
+                                <span class="icon">?</span>
+                            </div>
+                            <div class="loader hidden" id="user-loader"></div>
+                        </div>
+                        <h3 id="user-name">Wait for it...</h3>
+                    </div>
+                    <div class="user-details">
+                        <div class="info-row">
+                            <span class="label">Email:</span>
+                            <span class="value" id="user-email">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Country:</span>
+                            <span class="value" id="user-country">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Age:</span>
+                            <span class="value" id="user-age">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Phone:</span>
+                            <span class="value" id="user-phone">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-actions full-width">
+                    <button class="btn btn-primary" id="btn-get-user">
+                        <span>Get User</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+                <div class="error-msg hidden" id="user-error"></div>
+            </section>
+
+            <!-- Card 4: Random Post -->
+            <section class="card" id="post-card">
+                <div class="card-header">
+                    <h2>📝 Random Post</h2>
+                    <p>Fetch a random english post from DummyJSON</p>
+                </div>
+                <div class="card-content post-content">
+                    <div class="post-display">
+                        <h3 class="post-title" id="post-title">Your next great read</h3>
+                        <p class="post-body" id="post-body">Click the button below to fetch a random mock post and see how API data can be structured.</p>
+                        <div class="post-meta">
+                            <span class="badge" id="post-id-badge">ID: -</span>
+                        </div>
+                    </div>
+                    <div class="loader hidden" id="post-loader"></div>
+                </div>
+                <div class="card-actions full-width">
+                    <button class="btn btn-primary" id="btn-get-post">
+                        <span>Get Post</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+                <div class="error-msg hidden" id="post-error"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Built with ❤️ using Antigravity AI</p>
+            <p class="smalltext">Designed for learning and exploring public APIs</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
